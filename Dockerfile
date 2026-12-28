@@ -1,4 +1,4 @@
-FROM alpine:3.23@sha256:25109184c71bdad752c8312a8623239686a9a2071e8825f20acb8f2198c3f659 AS base
+FROM alpine:3.24 AS base
 
 RUN apk --no-cache add openjdk25
 
@@ -10,7 +10,7 @@ RUN git clone -n https://github.com/validator/validator.git
 
 RUN cd validator \
     && git fetch \
-    && git checkout 23f090a11bab8d0d4e698f1ffc197a4fe226a9cd
+    && git checkout fdabf092e60dfb5a3da810f3003266a19b582452
 
 RUN cd validator \
     && sed -i 's/jetty-version" value="11.0.20"/jetty-version" value="11.0.25"/' build/build.xml \
@@ -25,8 +25,8 @@ RUN cd validator \
 FROM base
 
 RUN apk --no-cache add build-base linux-headers ruby-dev
-RUN apk --no-cache add curl jq
-RUN gem install html-proofer -v 5.2.0
+RUN apk --no-cache add curl
+RUN gem install html-proofer -v 5.2.1
 
 RUN apk --no-cache add bash
 
