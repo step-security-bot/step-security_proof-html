@@ -1,8 +1,4 @@
-<<<<<<< b73c4d48e8a5566c9a876f0fa9f334ce7d20a6af
-FROM alpine:3.23@sha256:25109184c71bdad752c8312a8623239686a9a2071e8825f20acb8f2198c3f659 AS base
-=======
 FROM alpine:3.24 AS base
->>>>>>> e54a47e0dd7a73cd03a4302c5bf2a9b53bd5585b
 
 RUN apk --no-cache add openjdk25
 
@@ -29,13 +25,8 @@ RUN cd validator \
 FROM base
 
 RUN apk --no-cache add build-base linux-headers ruby-dev
-<<<<<<< b73c4d48e8a5566c9a876f0fa9f334ce7d20a6af
-RUN apk --no-cache add curl jq
-RUN gem install html-proofer -v 5.2.0
-=======
 RUN apk --no-cache add curl
 RUN gem install html-proofer -v 5.2.1
->>>>>>> e54a47e0dd7a73cd03a4302c5bf2a9b53bd5585b
 
 RUN apk --no-cache add bash
 
